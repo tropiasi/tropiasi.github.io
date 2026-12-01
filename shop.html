@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TropIași Shop — Magazin de fructe și plante tropicale</title>
+  <meta name="description" content="Magazinul TropIași: fructe tropicale și plante crescute în Iași. Coș de cumpărături și finalizare comandă.">
+  <meta name="theme-color" content="#174d35">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #174d35; --green-2: #236b48; --green-dark: #103a29;
+      --lime: #b9e85c; --cream: #fff9e9; --sand: #f4f0dd;
+      --orange: #ff8b2d; --orange-dark: #b84f00; --pink: #ef4f75;
+      --ink: #17251d; --muted: #56645c; --line: rgba(23,77,53,.14);
+      --shadow: 0 18px 50px rgba(23,77,53,.13); --radius: 24px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    h1, h2, h3 { font-family: Outfit, sans-serif; color: var(--green); }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 8px; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: auto; }
+    [hidden] { display: none !important; }
+
+    .demo-bar { background: var(--green-dark); color: #d6e6dc; font-size: 13px; text-align: center; padding: 8px 16px; line-height: 1.4; }
+    .demo-bar strong { color: var(--lime); }
+
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,249,233,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: Outfit, sans-serif; font-weight: 800; font-size: 21px; color: var(--green); letter-spacing: -.5px; }
+    .brand .logo { width: 42px; height: 42px; border-radius: 13px; background: var(--green); overflow: hidden; display: grid; place-items: center; }
+    .brand .logo img { width: 100%; height: 100%; object-fit: contain; }
+    .brand small { font-weight: 600; color: var(--orange-dark); font-size: 13px; letter-spacing: 0; margin-left: -4px; }
+    .cart-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: white; font-weight: 700; padding: 0 18px; min-height: 46px; border-radius: 999px; transition: background .2s; }
+    .cart-btn:hover { background: var(--green-2); }
+    .badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--lime); color: var(--green); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+    .badge.bump { animation: bump .35s ease; }
+    @keyframes bump { 50% { transform: scale(1.35); } }
+
+    main { flex: 1; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; border: 1px solid transparent; transition: transform .15s, background .2s, box-shadow .2s; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: white; box-shadow: 0 10px 22px rgba(23,77,53,.2); }
+    .btn-primary:hover:not(:disabled) { background: var(--green-2); }
+    .btn-ghost { background: white; border-color: var(--line); color: var(--green); }
+    .btn-orange { background: var(--orange); color: #3a1c00; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    /* HERO */
+    .shop-hero { background: linear-gradient(90deg, rgba(255,249,233,.97) 0%, rgba(255,249,233,.85) 45%, rgba(255,249,233,.25) 100%), url("img/tropical-bg.webp") center/cover; padding: 64px 0 56px; }
+    .shop-hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1; letter-spacing: -2.5px; max-width: 640px; }
+    .shop-hero h1 span { color: var(--orange); }
+    .shop-hero p { margin-top: 18px; max-width: 520px; color: #3d4b43; line-height: 1.65; font-size: 18px; }
+    .perks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .perk { background: rgba(255,255,255,.8); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--green); }
+
+    /* TOOLBAR */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 34px 0 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; background: white; border: 1px solid var(--line); color: var(--green); transition: background .2s; }
+    .chip:hover { background: #eef6dc; }
+    .chip[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tools input, .tools select { min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: white; padding: 0 16px; font: inherit; color: var(--ink); }
+    .tools input { width: 200px; }
+
+    /* GRID */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 22px 0 80px; }
+    .product { background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s; }
+    .product:hover { transform: translateY(-5px); }
+    .product .photo { aspect-ratio: 4/3; overflow: hidden; background: #edf6d7; position: relative; }
+    .product .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .product:hover .photo img { transform: scale(1.06); }
+    .tag { position: absolute; top: 12px; left: 12px; background: rgba(255,249,233,.95); color: var(--green); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+    .product .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .product h3 { font-size: 20px; line-height: 1.15; }
+    .product .desc { margin-top: 7px; color: #5f6b64; font-size: 14px; line-height: 1.5; flex: 1; }
+    .product .buy { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-family: Outfit, sans-serif; font-weight: 800; font-size: 22px; color: var(--green); }
+    .price small { display: block; font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 12px; color: #6a776f; }
+    .add { background: var(--green); color: white; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 42px; border-radius: 999px; transition: background .2s, transform .15s; }
+    .add:hover { background: var(--green-2); transform: translateY(-1px); }
+    .add.done { background: var(--lime); color: var(--green); }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 0; }
+
+    /* DRAWER */
+    .scrim { position: fixed; inset: 0; background: rgba(16,58,41,.45); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .scrim.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100%); background: var(--cream); z-index: 50; transform: translateX(100%); transition: transform .3s ease; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,.2); }
+    .drawer.open { transform: none; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { font-size: 26px; }
+    .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: white; border: 1px solid var(--line); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 8px 22px; }
+    .drawer-foot { padding: 18px 22px 22px; border-top: 1px solid var(--line); background: white; }
+    .line-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .line-item:last-child { border-bottom: 0; }
+    .line-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
+    .line-item h4 { font-family: Outfit, sans-serif; font-size: 16px; color: var(--green); line-height: 1.2; }
+    .line-item .sub { font-size: 13px; color: #6a776f; margin-top: 2px; }
+    .qty { display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; background: white; border: 1px solid var(--line); border-radius: 999px; }
+    .qty button { width: 32px; height: 32px; border-radius: 50%; font-weight: 800; font-size: 17px; color: var(--green); }
+    .qty button:hover { background: #eef6dc; }
+    .qty span { min-width: 22px; text-align: center; font-weight: 700; font-size: 14px; }
+    .line-total { text-align: right; font-weight: 700; color: var(--green); }
+    .remove { display: block; margin-top: 8px; margin-left: auto; font-size: 12px; color: #8a4b4b; text-decoration: underline; }
+    .empty-cart { text-align: center; padding: 60px 10px; color: var(--muted); }
+    .empty-cart .big { font-size: 54px; }
+
+    .sum-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 15px; color: var(--muted); }
+    .sum-row.total { font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: var(--green); padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--line); }
+    .ship-note { font-size: 13px; color: var(--green-2); background: #eef6dc; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; }
+
+    /* CHECKOUT */
+    .page { padding: 46px 0 90px; }
+    .page h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -1.5px; }
+    .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .crumbs a { text-decoration: underline; }
+    .checkout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; margin-top: 28px; align-items: start; }
+    .panel { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+    .panel + .panel { margin-top: 20px; }
+    .panel h2 { font-size: 22px; margin-bottom: 16px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-weight: 700; font-size: 13px; color: var(--green); }
+    .field input, .field textarea { font: inherit; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #dcd8c4; background: #fffdf6; color: var(--ink); min-height: 46px; }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(35,107,72,.15); }
+    .field.bad input { border-color: #c0392b; background: #fff4f2; }
+    .err { font-size: 12px; color: #b03020; min-height: 0; }
+
+    .pay-opt { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1.5px solid #dcd8c4; border-radius: 18px; background: #fffdf6; cursor: pointer; }
+    .pay-opt + .pay-opt { margin-top: 12px; }
+    .pay-opt input { margin-top: 4px; accent-color: var(--green); width: 18px; height: 18px; }
+    .pay-opt.sel { border-color: var(--green); background: #f1f8e2; }
+    .pay-opt.off { opacity: .7; cursor: not-allowed; background: #f3f1e6; }
+    .pay-opt strong { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--green); }
+    .pay-opt small { display: block; margin-top: 3px; color: #66736b; line-height: 1.45; }
+    .soon { background: #ffe9d1; color: var(--orange-dark); font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+    .stripe-box { margin-top: 12px; border: 1.5px dashed #c9c4ad; border-radius: 16px; padding: 16px; background: repeating-linear-gradient(135deg, #f7f4e6, #f7f4e6 10px, #f3efdc 10px, #f3efdc 20px); display: grid; gap: 10px; }
+    .stripe-box .fake { background: white; border: 1px solid #e0dcc8; border-radius: 12px; padding: 12px 14px; color: #9a9784; font-size: 14px; display: flex; justify-content: space-between; }
+    .stripe-box p { font-size: 13px; color: #6b6a58; line-height: 1.5; }
+
+    .mini-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .mini-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 12px; }
+    .mini-item .n { flex: 1; font-weight: 600; font-size: 14px; color: var(--green); }
+    .mini-item .n small { display: block; font-weight: 500; color: #6a776f; }
+    .mini-item b { font-size: 14px; }
+    .sticky { position: sticky; top: 90px; }
+    .fine { font-size: 12px; color: #6b776f; margin-top: 12px; line-height: 1.5; text-align: center; }
+
+    /* CONFIRM */
+    .confirm { max-width: 720px; margin: 0 auto; text-align: center; }
+    .confirm .tick { width: 76px; height: 76px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; margin: 0 auto 18px; font-size: 38px; }
+    .confirm .panel { text-align: left; margin-top: 26px; }
+    .notice { background: #fff1de; border: 1px solid #f3cf9f; color: #6b3a00; padding: 14px 16px; border-radius: 16px; font-size: 14px; line-height: 1.55; text-align: left; margin-top: 20px; }
+    pre.order-text { white-space: pre-wrap; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; background: #fffdf6; border: 1px solid #e3dfca; border-radius: 14px; padding: 16px; max-height: 280px; overflow: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    footer { background: var(--green-dark); color: #c0d1c7; font-size: 13px; padding: 26px 0; }
+    footer .container { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); background: var(--green); color: white; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: .3s; z-index: 60; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .checkout { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .shop-hero { padding: 44px 0; }
+    }
+    @media (max-width: 560px) {
+      .fields { grid-template-columns: 1fr; }
+      .brand small { display: none; }
+      .tools input { width: 100%; flex: 1; }
+      .tools { width: 100%; }
+      .panel { padding: 20px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product .body { padding: 14px; }
+      .product h3 { font-size: 17px; }
+      .product .desc { display: none; }
+      .product .buy { flex-direction: column; align-items: stretch; }
+      .add { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><strong>Magazin în construcție.</strong> Produsele și prețurile sunt exemple, iar plata cu cardul (Stripe) nu este disponibilă încă.</div>
+
+  <header>
+    <div class="container head">
+      <a class="brand" href="#magazin" aria-label="TropIași Shop — pagina principală">
+        <span class="logo"><img src="img/logo.webp" width="42" height="39" alt=""></span>
+        <span>TropIași <small>Shop</small></span>
+      </a>
+      <button class="cart-btn" id="openCart" aria-label="Deschide coșul de cumpărături">
+        <span aria-hidden="true">🛒</span> Coș <span class="badge" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- MAGAZIN -->
+    <div id="view-shop">
+      <section class="shop-hero">
+        <div class="container">
+          <h1>Fructe și plante <span>tropicale</span>, din Iași.</h1>
+          <p>Alege-ți fructele preferate sau o plantă tropicală pentru casa ta. Totul crescut local, cu răbdare.</p>
+          <div class="perks">
+            <span class="perk">🌱 Cultivat în Iași</span>
+            <span class="perk">🧺 Comandă simplă</span>
+            <span class="perk" id="shipPerk">🚚 Transport gratuit peste 150 lei</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Categorii">
+            <button class="chip" data-cat="toate" aria-pressed="true">Toate</button>
+            <button class="chip" data-cat="fructe" aria-pressed="false">Fructe</button>
+            <button class="chip" data-cat="plante" aria-pressed="false">Plante</button>
+          </div>
+          <div class="tools">
+            <input type="search" id="search" placeholder="Caută produs…" aria-label="Caută produs">
+            <select id="sort" aria-label="Sortare">
+              <option value="rec">Recomandate</option>
+              <option value="asc">Preț: mic → mare</option>
+              <option value="desc">Preț: mare → mic</option>
+              <option value="az">Nume A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div id="view-checkout" hidden>
+      <div class="container page">
+        <div class="crumbs"><a href="#magazin">Magazin</a> › Finalizare comandă</div>
+        <h1>Finalizare comandă</h1>
+
+        <div id="checkout-empty" class="panel" hidden style="margin-top:28px;text-align:center">
+          <p style="margin-bottom:16px;color:var(--muted)">Coșul tău este gol.</p>
+          <a class="btn btn-primary" href="#magazin">Înapoi la magazin</a>
+        </div>
+
+        <form id="checkout-form" class="checkout" novalidate>
+          <div>
+            <div class="panel">
+              <h2>1. Date de contact și livrare</h2>
+              <div class="fields">
+                <div class="field"><label for="f-name">Nume complet *</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+                <div class="field"><label for="f-phone">Telefon *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+                <div class="field full"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+                <div class="field full"><label for="f-addr">Adresă (stradă, număr, bloc/ap.) *</label><input id="f-addr" name="addr" autocomplete="street-address" required><span class="err"></span></div>
+                <div class="field"><label for="f-city">Localitate *</label><input id="f-city" name="city" autocomplete="address-level2" value="Iași" required><span class="err"></span></div>
+                <div class="field"><label for="f-zip">Cod poștal</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric"></div>
+                <div class="field full"><label for="f-note">Observații (opțional)</label><textarea id="f-note" name="note" placeholder="Ex: interval orar preferat, detalii despre livrare"></textarea></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>2. Metodă de plată</h2>
+
+              <label class="pay-opt off" id="opt-stripe">
+                <input type="radio" name="pay" value="stripe" disabled aria-describedby="stripe-help">
+                <span>
+                  <strong>Card online — Stripe <span class="soon">În curând</span></strong>
+                  <small id="stripe-help">Plata securizată cu cardul va fi disponibilă după activarea contului Stripe.</small>
+                </span>
+              </label>
+              <div class="stripe-box" aria-hidden="true">
+                <div class="fake"><span>Număr card</span><span>•••• •••• •••• ••••</span></div>
+                <div class="fake"><span>LL / AA</span><span>CVC</span></div>
+                <p>Aici va apărea formularul de plată Stripe. Momentan este doar o previzualizare, nu se introduc date de card.</p>
+              </div>
+
+              <label class="pay-opt sel" id="opt-cod" style="margin-top:12px">
+                <input type="radio" name="pay" value="cod" checked>
+                <span>
+                  <strong>Plată la livrare / la ridicare</strong>
+                  <small>Plătești când primești comanda. Te contactăm pentru confirmare.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="sticky">
+            <div class="panel">
+              <h2>Comanda ta</h2>
+              <div id="mini-items"></div>
+              <div style="margin-top:10px" id="mini-sums"></div>
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top:18px" id="placeOrder">Plasează comanda</button>
+              <p class="fine">Prin plasarea comenzii îți confirmi datele de contact. Comanda nu se trimite automat: la pasul următor primești un rezumat pe care îl trimiți către TropIași.</p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </div>
+
+    <!-- CONFIRMARE -->
+    <div id="view-confirm" hidden>
+      <div class="container page">
+        <div class="confirm">
+          <div class="tick" aria-hidden="true">🥭</div>
+          <h1>Mulțumim pentru comandă!</h1>
+          <p style="margin-top:12px;color:var(--muted);line-height:1.6">Comanda ta <strong id="orderId"></strong> este pregătită. Mai este un pas: trimite-ne rezumatul de mai jos.</p>
+
+          <div class="notice"><strong>Important:</strong> comanda <u>nu a fost trimisă automat</u> și nu s-a făcut nicio plată. Magazinul nu are încă plăți online. Copiază rezumatul și trimite-l la <strong>tropiasiofficial@gmail.com</strong> sau pe canalul nostru de WhatsApp, iar noi te contactăm pentru confirmare.</div>
+
+          <div class="panel">
+            <h2>Rezumat comandă</h2>
+            <pre class="order-text" id="orderText" tabindex="0"></pre>
+            <div class="actions">
+              <button class="btn btn-primary" id="copyOrder">Copiază rezumatul</button>
+              <a class="btn btn-ghost" id="mailOrder" href="#">Deschide emailul</a>
+              <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029Vb9L4I48qIzyj62hZx1r" target="_blank" rel="noopener">Canal WhatsApp</a>
+            </div>
+          </div>
+          <p style="margin-top:26px"><a class="btn btn-orange" href="#magazin">Continuă cumpărăturile</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="yr">2026</span> TropIași. Fructe tropicale crescute în Iași 🌴</span>
+      <span>Contact: <a href="mailto:tropiasiofficial@gmail.com">tropiasiofficial@gmail.com</a> · <a href="https://tropiasi.github.io/" target="_blank" rel="noopener">Site principal</a></span>
+    </div>
+  </footer>
+
+  <!-- COȘ -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Coșul tău</h2>
+      <button class="icon-btn" id="closeCart" aria-label="Închide coșul">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIGURARE (modifică aici) ============ */
+var CONFIG = {
+  currency: 'lei',
+  freeShippingFrom: 150,   // transport gratuit de la această sumă
+  shippingFee: 20,         // altfel, cost transport
+  contactEmail: 'tropiasiofficial@gmail.com',
+  stripeEnabled: false     // pune true după ce ai backend + cont Stripe (vezi payWithStripe)
+};
+
+/* Produse EXEMPLU: înlocuiește cu produsele și prețurile reale */
+var PRODUCTS = [
+  { id: 'pasiune',  cat: 'fructe', name: 'Fructul pasiunii',        unit: '500 g',   price: 25, img: 'fructul-pasiunii',       tag: 'Popular', desc: 'Dulce-acrișor și foarte aromat, cu pulpă galben-portocalie.' }
+];
+
+/* ============ STARE ============ */
+var cart = {};            // { id: qty }
+var filter = { cat: 'toate', q: '', sort: 'rec' };
+try { cart = JSON.parse(localStorage.getItem('tropiasi-cart') || '{}') || {}; } catch (e) { cart = {}; }
+var byId = {}; PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+Object.keys(cart).forEach(function (id) { if (!byId[id] || !(cart[id] > 0)) delete cart[id]; });
+
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function money(n) { return n.toLocaleString('ro-RO', { minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2 }) + ' ' + CONFIG.currency; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function save() { try { localStorage.setItem('tropiasi-cart', JSON.stringify(cart)); } catch (e) {} }
+
+function totals() {
+  var count = 0, sub = 0;
+  Object.keys(cart).forEach(function (id) { count += cart[id]; sub += cart[id] * byId[id].price; });
+  var ship = sub === 0 ? 0 : (sub >= CONFIG.freeShippingFrom ? 0 : CONFIG.shippingFee);
+  return { count: count, sub: sub, ship: ship, total: sub + ship };
+}
+
+/* ============ CATALOG ============ */
+function renderGrid() {
+  var list = PRODUCTS.filter(function (p) {
+    return (filter.cat === 'toate' || p.cat === filter.cat) &&
+      (!filter.q || (p.name + ' ' + p.desc).toLowerCase().indexOf(filter.q) > -1);
+  });
+  if (filter.sort === 'asc') list.sort(function (a, b) { return a.price - b.price; });
+  if (filter.sort === 'desc') list.sort(function (a, b) { return b.price - a.price; });
+  if (filter.sort === 'az') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ro'); });
+  $('#grid').innerHTML = list.length ? list.map(function (p) {
+    return '<article class="product">' +
+      '<div class="photo"><img src="img/' + p.img + '.webp" width="640" height="480" loading="lazy" alt="' + esc(p.name) + '">' +
+      (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') + '</div>' +
+      '<div class="body"><h3>' + esc(p.name) + '</h3><p class="desc">' + esc(p.desc) + '</p>' +
+      '<div class="buy"><div class="price">' + money(p.price) + '<small>' + esc(p.unit) + '</small></div>' +
+      '<button class="add" data-add="' + p.id + '" aria-label="Adaugă ' + esc(p.name) + ' în coș">+ Adaugă</button></div></div></article>';
+  }).join('') : '<p class="empty">Nu am găsit produse pentru căutarea ta.</p>';
+}
+
+/* ============ COȘ ============ */
+function setQty(id, q) {
+  if (q <= 0) delete cart[id]; else cart[id] = Math.min(q, 99);
+  save(); renderCart();
+}
+function addToCart(id, btn) {
+  setQty(id, (cart[id] || 0) + 1);
+  var b = $('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  if (btn) { btn.classList.add('done'); btn.textContent = '✓ Adăugat'; setTimeout(function () { btn.classList.remove('done'); btn.textContent = '+ Adaugă'; }, 1100); }
+  toast(byId[id].name + ' a fost adăugat în coș');
+}
+
+function renderCart() {
+  var t = totals();
+  $('#cartCount').textContent = t.count;
+  var body = $('#drawerBody'), foot = $('#drawerFoot');
+  var ids = Object.keys(cart);
+  if (!ids.length) {
+    body.innerHTML = '<div class="empty-cart"><div class="big">🧺</div><p style="margin-top:10px">Coșul tău este gol.</p></div>';
+    foot.innerHTML = '<button class="btn btn-ghost btn-block" data-close>Descoperă produsele</button>';
+  } else {
+    body.innerHTML = ids.map(function (id) {
+      var p = byId[id], q = cart[id];
+      return '<div class="line-item"><img src="img/' + p.img + '.webp" alt="" width="64" height="64">' +
+        '<div><h4>' + esc(p.name) + '</h4><div class="sub">' + money(p.price) + ' · ' + esc(p.unit) + '</div>' +
+        '<div class="qty"><button data-dec="' + id + '" aria-label="Scade cantitatea">−</button><span aria-live="polite">' + q + '</span><button data-inc="' + id + '" aria-label="Crește cantitatea">+</button></div></div>' +
+        '<div class="line-total">' + money(p.price * q) + '<button class="remove" data-rm="' + id + '">Șterge</button></div></div>';
+    }).join('');
+    var need = CONFIG.freeShippingFrom - t.sub;
+    foot.innerHTML =
+      (t.ship > 0 ? '<div class="ship-note">Mai adaugă ' + money(need) + ' pentru transport gratuit.</div>' : '<div class="ship-note">🎉 Ai transport gratuit!</div>') +
+      '<div class="sum-row"><span>Subtotal</span><span>' + money(t.sub) + '</span></div>' +
+      '<div class="sum-row"><span>Transport</span><span>' + (t.ship ? money(t.ship) : 'Gratuit') + '</span></div>' +
+      '<div class="sum-row total"><span>Total</span><span>' + money(t.total) + '</span></div>' +
+      '<a class="btn btn-primary btn-block" style="margin-top:14px" href="#checkout" data-close>Către finalizare →</a>';
+  }
+  if (!$('#view-checkout').hidden) renderCheckoutSummary();
+}
+
+var lastFocus = null;
+function openCart() {
+  lastFocus = document.activeElement;
+  $('#drawer').classList.add('open'); $('#scrim').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
+  $('#closeCart').focus();
+}
+function closeCart() {
+  $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true');
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+
+var toastTimer;
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+}
+
+/* ============ CHECKOUT ============ */
+function renderCheckoutSummary() {
+  var t = totals(), ids = Object.keys(cart);
+  var empty = !ids.length;
+  $('#checkout-empty').hidden = !empty;
+  $('#checkout-form').hidden = empty;
+  if (empty) return;
+  $('#mini-items').innerHTML = ids.map(function (id) {
+    var p = byId[id];
+    return '<div class="mini-item"><img src="img/' + p.img + '.webp" alt="" width="52" height="52"><div class="n">' + esc(p.name) + '<small>' + cart[id] + ' × ' + money(p.price) + '</small></div><b>' + money(p.price * cart[id]) + '</b></div>';
+  }).join('');
+  $('#mini-sums').innerHTML =
+    '<div class="sum-row"><span>Subtotal</span><span>' + money(t.sub) + '</span></div>' +
+    '<div class="sum-row"><span>Transport</span><span>' + (t.ship ? money(t.ship) : 'Gratuit') + '</span></div>' +
+    '<div class="sum-row total"><span>Total</span><span>' + money(t.total) + '</span></div>';
+}
+
+function validate(form) {
+  var ok = true, first = null;
+  $$('.field', form).forEach(function (f) {
+    var inp = $('input,textarea', f); if (!inp || !inp.required) return;
+    var v = inp.value.trim(), msg = '';
+    if (!v) msg = 'Câmp obligatoriu.';
+    else if (inp.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Introdu o adresă de email validă.';
+    else if (inp.type === 'tel' && v.replace(/\D/g, '').length < 9) msg = 'Introdu un număr de telefon valid.';
+    f.classList.toggle('bad', !!msg);
+    var e = $('.err', f); if (e) e.textContent = msg;
+    if (msg) { ok = false; if (!first) first = inp; }
+  });
+  if (first) first.focus();
+  return ok;
+}
+
+/* Plata cu Stripe — NEDISPONIBILĂ ÎNCĂ.
+   Când ai cont Stripe și un mic backend (ex: Cloudflare Worker, Netlify/Vercel function):
+   1) backend-ul creează o sesiune Stripe Checkout cu produsele din coș (prețurile se validează pe server);
+   2) aici faci fetch către acel endpoint și redirecționezi către session.url;
+   3) pui CONFIG.stripeEnabled = true și scoate "disabled" de la opțiunea Stripe din formular. */
+function payWithStripe(order) {
+  return Promise.reject(new Error('Stripe nu este activat încă.'));
+}
+
+function buildOrderText(o) {
+  var L = [];
+  L.push('COMANDĂ ' + o.id + ' — TropIași Shop');
+  L.push('Data: ' + o.date);
+  L.push('');
+  o.items.forEach(function (i) { L.push('• ' + i.qty + ' × ' + i.name + ' (' + i.unit + ') — ' + money(i.qty * i.price)); });
+  L.push('');
+  L.push('Subtotal: ' + money(o.sub));
+  L.push('Transport: ' + (o.ship ? money(o.ship) : 'Gratuit'));
+  L.push('TOTAL: ' + money(o.total));
+  L.push('Plată: ' + o.pay);
+  L.push('');
+  L.push('Nume: ' + o.c.name);
+  L.push('Telefon: ' + o.c.phone);
+  L.push('Email: ' + o.c.email);
+  L.push('Adresă: ' + o.c.addr + ', ' + o.c.city + (o.c.zip ? ' ' + o.c.zip : ''));
+  if (o.c.note) L.push('Observații: ' + o.c.note);
+  return L.join('\n');
+}
+
+function placeOrder(form) {
+  var t = totals(), d = new Date();
+  var fd = {}; $$('input[type=text],input:not([type]),input[type=email],input[type=tel],textarea', form).forEach(function (i) { fd[i.name] = i.value.trim(); });
+  var o = {
+    id: 'TI-' + d.getFullYear().toString().slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+    date: d.toLocaleString('ro-RO'),
+    items: Object.keys(cart).map(function (id) { var p = byId[id]; return { name: p.name, unit: p.unit, price: p.price, qty: cart[id] }; }),
+    sub: t.sub, ship: t.ship, total: t.total,
+    pay: 'Plată la livrare / la ridicare',
+    c: fd
+  };
+  var text = buildOrderText(o);
+  $('#orderId').textContent = o.id;
+  $('#orderText').textContent = text;
+  $('#mailOrder').href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent('Comandă ' + o.id) + '&body=' + encodeURIComponent(text);
+  cart = {}; save(); renderCart();
+  location.hash = '#confirmare';
+}
+
+/* ============ RUTARE ============ */
+function route() {
+  var h = (location.hash || '#magazin').slice(1);
+  var views = { magazin: 'view-shop', checkout: 'view-checkout', confirmare: 'view-confirm' };
+  if (!views[h]) h = 'magazin';
+  if (h === 'confirmare' && !$('#orderId').textContent) h = 'magazin';
+  Object.keys(views).forEach(function (k) { $('#' + views[k]).hidden = (k !== h); });
+  if (h === 'checkout') renderCheckoutSummary();
+  window.scrollTo(0, 0);
+  document.title = (h === 'checkout' ? 'Finalizare comandă' : h === 'confirmare' ? 'Comandă pregătită' : 'TropIași Shop — Magazin de fructe și plante tropicale');
+}
+window.addEventListener('hashchange', route);
+
+/* ============ EVENIMENTE ============ */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.add) addToCart(t.dataset.add, t);
+  else if (t.dataset.inc) setQty(t.dataset.inc, cart[t.dataset.inc] + 1);
+  else if (t.dataset.dec) setQty(t.dataset.dec, cart[t.dataset.dec] - 1);
+  else if (t.dataset.rm) setQty(t.dataset.rm, 0);
+  else if (t.id === 'openCart') openCart();
+  else if (t.id === 'closeCart' || t.hasAttribute('data-close')) closeCart();
+  else if (t.classList.contains('chip')) {
+    filter.cat = t.dataset.cat;
+    $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === t ? 'true' : 'false'); });
+    renderGrid();
+  }
+  else if (t.id === 'copyOrder') {
+    var txt = $('#orderText').textContent;
+    var done = function () { toast('Rezumat copiat ✓'); };
+    try { navigator.clipboard.writeText(txt).then(done, function () { selectText(); }); } catch (err) { selectText(); }
+  }
+});
+function selectText() {
+  var r = document.createRange(); r.selectNodeContents($('#orderText'));
+  var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  toast('Selectat: apasă Ctrl/Cmd + C pentru a copia');
+}
+$('#scrim').addEventListener('click', closeCart);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
+$('#search').addEventListener('input', function (e) { filter.q = e.target.value.trim().toLowerCase(); renderGrid(); });
+$('#sort').addEventListener('change', function (e) { filter.sort = e.target.value; renderGrid(); });
+$('#checkout-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!Object.keys(cart).length) return;
+  if (!validate(this)) return;
+  var pay = $('input[name=pay]:checked', this).value;
+  if (pay === 'stripe' && CONFIG.stripeEnabled) { payWithStripe({}).catch(function (err) { toast(err.message); }); return; }
+  placeOrder(this);
+});
+$$('#checkout-form input').forEach(function (i) {
+  i.addEventListener('input', function () { var f = i.closest('.field'); if (f) { f.classList.remove('bad'); var er = $('.err', f); if (er) er.textContent = ''; } });
+});
+$('#shipPerk').textContent = '🚚 Transport gratuit peste ' + CONFIG.freeShippingFrom + ' ' + CONFIG.currency;
+$('#yr').textContent = new Date().getFullYear();
+
+renderGrid(); renderCart(); route();
+</script>
+</body>
+</html>
